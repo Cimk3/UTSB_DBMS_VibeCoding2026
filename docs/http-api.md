@@ -1,13 +1,22 @@
 # MiniDB 本地 HTTP 接入
 
-在项目根目录打开 PowerShell，运行下列命令。示例使用独立的数据目录，便于反复测试。
+仓库只包含源码，没有 dist 发布目录。先在项目根目录配置并构建 HTTP 服务，再启动服务。构建需要 CMake、Ninja、C++17 编译器和 Qt 6 Network：
 
-```powershell
-.\dist\MiniDB\run-server.cmd --data .\data-http --port 8790
+~~~powershell
+$env:QT_ROOT = "C:\path\to\Qt\6.x\mingw_64"
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DMINIDB_BUILD_GUI=OFF -DMINIDB_BUILD_SERVER=ON -DCMAKE_PREFIX_PATH="$env:QT_ROOT"
+cmake --build build --target minidb_server
+$env:PATH = "$env:QT_ROOT\bin;$env:PATH"
+.\build\minidb_server.exe --data .\data-http --port 8790
+~~~
+
+将 QT_ROOT 替换为本机 Qt 6 Network 的安装前缀，并确保编译器工具链与该 Qt 发行版匹配。若使用 MinGW，还要将对应的 MinGW bin 目录加入 PATH。服务进程会持续占用当前终端；在另一个终端检查健康状态：
+
+~~~powershell
 Invoke-RestMethod http://127.0.0.1:8790/health
-```
+~~~
 
-第一条命令持续运行，请在另一个终端执行第二条。服务默认监听 127.0.0.1:8790。启动时会显示本次运行的 Bearer token。需要固定开发令牌时，在启动服务的终端设置 MINIDB_TOKEN 环境变量。端口和数据目录可以替换。同一数据目录由一个进程独占，切换到桌面端或 CLI 前先停止服务。
+服务默认监听 127.0.0.1:8790。启动时会显示本次运行的 Bearer token。需要固定开发令牌时，在启动服务的终端设置 MINIDB_TOKEN 环境变量。端口和数据目录可以替换。同一数据目录由一个进程独占，切换到桌面端或 CLI 前先停止服务。
 
 ## 联调方式
 
@@ -16,7 +25,7 @@ Invoke-RestMethod http://127.0.0.1:8790/health
 浏览器直接调试时，为服务指定前端页面的确切 Origin，例如：
 
 ```powershell
-.\dist\MiniDB\run-server.cmd --data .\data-http --port 8790 --origin http://localhost:5173
+.\build\minidb_server.exe --data .\data-http --port 8790 --origin http://localhost:5173
 ```
 
 从该开发页面的控制台执行。示例在每次调试时手动输入令牌。

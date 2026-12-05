@@ -1,5 +1,7 @@
 # MiniDB
 
+本地前后端联调可启动 HTTP 服务，默认端口为 8790。见 [HTTP 接入说明](docs/http-api.md)。
+
 MiniDB 是一个使用 **C++17** 从零实现的教学型关系型 DBMS，包含独立命令行程序和 Qt 6 桌面 GUI。两种前端共用 `minidb_core`，不依赖 SQLite 或 PostgreSQL。
 
 ## 已实现
@@ -90,6 +92,6 @@ $env:QT_QPA_PLATFORM = "offscreen"
 
 ## 当前边界
 
-MiniDB 面向课程设计与内核学习。数据目录由系统文件锁独占，同一 Engine 内的会话同步已提交状态，显式事务期间其他会话访问该库会被拒绝。持久化采用页式全库快照和 after-image WAL，正常 checkpoint 后日志只保留最新快照；表和索引仍主要驻留内存。未实现网络服务、MVCC、视图、触发器、存储过程、权限和分布式能力。
+MiniDB 面向课程设计与内核学习。数据目录由系统文件锁独占，同一 Engine 内的会话同步已提交状态，显式事务期间其他会话访问该库会被拒绝。持久化采用页式全库快照和 after-image WAL，正常 checkpoint 后日志只保留最新快照。表和索引仍主要驻留内存。HTTP 服务面向本机开发联调。内核暂未实现 MVCC、视图、触发器、存储过程、权限和分布式能力。
 
 本版可读取 MINIDB01，写入后使用 MINIDB02；升级前备份数据，不要用旧程序打开新版写入后的目录。详细操作与恢复说明见 `docs/user-guide.md`。

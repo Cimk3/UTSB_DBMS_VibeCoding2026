@@ -146,7 +146,7 @@ DROP INDEX idx_orders_amount ON orders;
 - COUNT(*) 统计行数，COUNT(列) 忽略 NULL；SUM/AVG/MIN/MAX 忽略 NULL，无有效值时返回 NULL。
 - 外键必须引用已有表的主键、唯一列或唯一索引列，两侧类型必须相同。只支持单列外键，不支持级联删除。
 - 主键和列级 UNIQUE 的自动索引不能直接删除；用户索引用 `DROP INDEX 名称 ON 表名` 删除。
-- SELECT 需要 FROM，别名请显式写 AS。不支持 ALTER TABLE、复合键、子查询、窗口函数、视图、触发器、权限或网络服务。
+- SELECT 需要 FROM，别名请显式写 AS。暂不支持 ALTER TABLE、复合键、子查询、窗口函数、视图、触发器和数据库权限。前后端联调见 [HTTP 接入说明](http-api.md)。
 
 ## 5. 事务和保存
 

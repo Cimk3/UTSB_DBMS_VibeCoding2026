@@ -1,0 +1,40 @@
+# Local build and deployment output
+/build/
+/build-qt/
+/build-release/
+/dist/
+/artifacts/
+/data/
+
+# Generated test builds, data, results, and binaries
+/tests/review/build/
+/tests/review/build-qt/
+/tests/review/baseline/
+/tests/review/data/
+/tests/review/results/
+**/CMakeFiles/
+**/Testing/
+**/CMakeCache.txt
+**/cmake_install.cmake
+**/compile_commands.json
+**/*.obj
+**/*.o
+**/*.exe
+**/*.dll
+**/*.a
+**/*.lib
+**/*.pdb
+**/*.ilk
+**/*.qm
+**/*.log
+**/*.mdb
+**/*.lock
+**/*.user
+**/*.suo
+
+# Editor and OS metadata
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
